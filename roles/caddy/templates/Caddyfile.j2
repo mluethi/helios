@@ -36,6 +36,23 @@
     reverse_proxy homepage:3000
 }
 
+{{ helios_dienste_namen.homeassistant }} {
+    tls internal
+    # Home Assistant laeuft auf Hestia, nicht hier. Caddy gibt ihm nur einen
+    # HTTPS-Eingang: Claude Code meldet sich fuer MCP nur ueber HTTPS an
+    # (OAuth, 01.12.2026). Hestia selbst bleibt unter http://hestia.rubi auf
+    # Port 80 erreichbar - die Shellys haengen daran.
+    #
+    # Hestia muss Helios als Proxy vertrauen (use_x_forwarded_for und
+    # trusted_proxies in ihrer configuration.yaml), sonst weist Home Assistant
+    # die Anfragen mit X-Forwarded-For ab. Als Internet-URL steht dort
+    # https://ha.rubi, damit die Anmeldung den richtigen Namen nennt.
+    #
+    # Ein Name, keine Adresse - das Repo ist oeffentlich. Aufgeloest wird er
+    # ueber den DNS von Janus, wie jeder .rubi-Name.
+    reverse_proxy hestia.rubi:80
+}
+
 # --- Welle 2, sobald die Dienste laufen ---
 #
 # {{ helios_dienste_namen.forgejo }} {

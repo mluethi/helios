@@ -51,7 +51,7 @@ restic und der Ping-Schlüssel von Healthchecks.io.
 | Rolle | läuft als | Inhalt |
 |---|---|---|
 | `basis` | root | Pakete, `net.ipv4.ip_unprivileged_port_start=80`, `loginctl enable-linger`, `podman.socket`, Cockpit hinter dem Proxy |
-| `caddy` | marcello | Podman-Netzwerk, Caddy-Quadlet, Caddyfile mit `tls internal` |
+| `caddy` | marcello | Podman-Netzwerk, Caddy-Quadlet, Caddyfile mit `tls internal`; seit 01.12.2026 auch `ha.rubi` als HTTPS-Eingang für Home Assistant auf Hestia |
 | `homepage` | marcello | Startseite als Quadlet, erreichbar über `home.rubi` |
 | `melden` | marcello | `helios-melden` und `helios-fehlschlag@.service`: Start, Erfolg und Fehlschlag an Healthchecks.io |
 | `backup` | beide | Platte nach `/data`, restic-Repository, täglicher Timer, meldet an Healthchecks.io |

@@ -9,6 +9,9 @@ helios_hostname: helios.rubi
 helios_dienste_namen:
   cockpit: helios.rubi
   homepage: home.rubi
+  # HTTPS-Eingang fuer Home Assistant auf Hestia (seit 01.12.2026). Der Dienst
+  # laeuft NICHT auf Helios - Caddy leitet nur weiter. Zieht mit Caddy auf Athena.
+  homeassistant: ha.rubi
   # Welle 2, Host-Overrides am 19.09.2026 angelegt, Dienste noch nicht gebaut:
   forgejo: forgejo.rubi
   vaultwarden: vault.rubi
